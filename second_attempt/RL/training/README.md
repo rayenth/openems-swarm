@@ -1,0 +1,1 @@
+here will be the training jupyter notebooks each one is an expirement that will be logged in dagshub and models will be compared against each other and other SUPERVISED models for benchmarking and such
