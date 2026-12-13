@@ -5,19 +5,19 @@ url = "http://127.0.0.1:8000/simulate"
 # Every parameter is specified by the client (lengths in mm, frequencies in Hz).
 # Any field you omit falls back to the server-side default defined in schemas.py.
 payload = {
-     "patch": {"length": 28.83, "width": 37.26},
+     "patch": {"length": 9.06, "width": 11.86},
     "substrate": {
-        "length": 74.52,
-        "width": 57.66,
-        "thickness": 1.6,
-        "epsilon_r": 2.2,
+        "length": 11.06,
+        "width": 13.86,
+        "thickness": 1.588,
+        "epsilon_r": 2.1904,
         "loss_tangent": 0.0,   # not given in the paper
     },
-    "feed": {"offset_x": 7.5, "offset_y": 0.0, "impedance": 50.0},
-    "frequency": {"start": 2.0e9, "stop": 2.9e9, "points": 201},
+    "feed": {"offset_x": 3.12, "offset_y": 0.0, "impedance": 50.0},
+    "frequency": {"start": 7e9, "stop": 12e9, "points": 1000},
     "solver": {
-        "cells_per_wavelength": 40,
-        "substrate_cells": 10,
+        "cells_per_wavelength": 60,
+        "substrate_cells": 12,
         "smoothing_ratio": 1.4,
         "air_padding": None,      # None -> lambda/4 at centre frequency
         "pml_cells": 8,           # 0 -> MUR boundary

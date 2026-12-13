@@ -4,7 +4,7 @@ from pymongo import MongoClient
 
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 DB_NAME = os.getenv("MONGO_DB", "antenna_optimization_db")
-COLLECTION_NAME = os.getenv("MONGO_COLLECTION", "antenna_simulations")
+COLLECTION_NAME = os.getenv("MONGO_COLLECTION", "antenna_simulations_10Ghz")
 
 
 def export_for_paraview(
@@ -54,7 +54,7 @@ def export_for_paraview(
 
 if __name__ == "__main__":
     export_for_paraview(
-        output_csv="trial_0.csv",
+        output_csv="trial_0_10Ghz.csv",
         only_valid=False,
         exclude_mongo_fields=[
             "response.frequencies",

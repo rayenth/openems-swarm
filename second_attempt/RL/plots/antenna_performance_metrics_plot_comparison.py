@@ -39,12 +39,12 @@ from openEMS.physical_constants import C0, EPS0
 
 MONGO_URI  = "mongodb://localhost:27017"
 DB_NAME    = "antenna_optimization_db"
-COLLECTION = "antenna_simulations"
+COLLECTION = "antenna_simulations_10Ghz"
 
 # ---- edit these two lists (or pass --ids / --colors on the command line) ----
 DOC_IDS = [
-    "6b0c6bbdd480a7d729912a46",
-    "6b0a9efcce4b7caab6397c7b",
+    "6b18379e55e6eab5db4c2bc6",
+    "6b1237110393202ce144bd3f",
 ]
 COLORS = ["tab:blue", "tab:red", "tab:green", "tab:orange", "tab:purple", "tab:brown"]
 # -----------------------------------------------------------------------------

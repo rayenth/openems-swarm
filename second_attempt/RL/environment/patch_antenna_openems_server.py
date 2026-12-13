@@ -110,6 +110,7 @@ async def _simulate(req: SimulationRequest, sim_path: str, db) -> SimulationResp
         [f.offset_x, f.offset_y, h],
         "z", 1.0, priority=5, edges2grid="xy",
     )
+    
 
     # ---- Mesh lines -------------------------------------------------------
     half_x = s.length / 2 + pad
@@ -123,7 +124,7 @@ async def _simulate(req: SimulationRequest, sim_path: str, db) -> SimulationResp
     mesh.SmoothMeshLines("all", mesh_res, sv.smoothing_ratio)
     # ----Save Geometry -----------------------------------------------------
     save_dir="../geometry"
-    #CSX.Write2XML("../geometry/antenna2.xml")
+    #############CSX.Write2XML("../geometry/antenna2.xml")
     # ---- Run --------------------------------------------------------------
     FDTD.Run(sim_path, verbose=sv.verbose, cleanup=True)
 
@@ -152,7 +153,7 @@ async def _simulate(req: SimulationRequest, sim_path: str, db) -> SimulationResp
 #this will ensure that there is only one unique document so no duplicates in the database
 
     inserted = await insert_one_unique(
-        db.antenna_simulations_10Ghz,
+        db.antenna_simulations_10Ghz_1D_SAC,
         record.model_dump(mode="json"),
     )
     if not inserted:

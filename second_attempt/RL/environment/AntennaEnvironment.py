@@ -16,7 +16,7 @@ class AntennaEnvironment(gym.Env):
         self.simulator = simulator_bridge
         self.target_metric = target_metric_name # e.g., 'f0'
         self.target_value = target_value         # e.g., 2.45 GHz
-        self.sigma_f: float = 5e7
+        self.sigma_f: float = 15e7
         self.sigma_s: float = 0.25
      
         
