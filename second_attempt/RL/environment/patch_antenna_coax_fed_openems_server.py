@@ -81,6 +81,7 @@ async def _simulate(req: SimulationRequest, sim_path: str, db) -> SimulationResp
     FDTD.SetGaussExcite(f0, fc)
     boundary = "MUR" if sv.pml_cells == 0 else f"PML_{sv.pml_cells}"
     FDTD.SetBoundaryCond([boundary] * 6)
+   # FDTD.SetNumberOfThreads(1)
 
     CSX = ContinuousStructure()
     FDTD.SetCSX(CSX)

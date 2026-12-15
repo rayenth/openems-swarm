@@ -1,16 +1,16 @@
 import requests
 
-url = "http://127.0.0.1:8001/simulate"
+url = "http://127.0.0.1:8000/simulate"
 
 # Every parameter is specified by the client (lengths in mm, frequencies in Hz).
 # Any field you omit falls back to the server-side default defined in schemas.py.
 payload = {
-     "patch": {"length": 9.27, "width": 11.86},
+     "patch": {"length": 9.57, "width": 11.86},
     "substrate": {
         "length": 11.06,
         "width": 13.86,
-        "thickness": 1.588,
-        "epsilon_r": 2.1902,
+        "thickness": 1.58,
+        "epsilon_r": 2.19,
         "loss_tangent": 0.0,   # not given in the paper
     },
     "feed": {"offset_x": 3.12, "offset_y": 0.0, "impedance": 50.0, "a" : 0.3,"shell" : 0.15, "coax_L" : 12, "eps_coax" : 2.1},

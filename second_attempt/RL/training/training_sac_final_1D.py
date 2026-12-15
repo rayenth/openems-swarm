@@ -14,7 +14,7 @@ from stable_baselines3 import SAC
 from stable_baselines3.common.callbacks import BaseCallback
 
 from environment.AntennaEnvironment_1D import AntennaEnvironment_1D
-from environment.Simulation_bridge_1D import Simulation_bridge_1D
+from environment.Simulation_bridge_1D_coax import Simulation_bridge_1D_coax
 from training.DagsHubLogger import connect_dagshub
 from training.LocalLogger import save_model_locally
 
@@ -64,25 +64,25 @@ def main():
     ap.add_argument("--resume", default=None, help="SAC .zip checkpoint (default: fresh start)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--timesteps", type=int, default=2000, help="training simulations")
-    ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--lr", type=float, default=3e-3)
     ap.add_argument("--gamma", type=float, default=0.99)
     ap.add_argument("--learning-starts", type=int, default=100, help="random steps before training")
     ap.add_argument("--batch-size", type=int, default=256)
     ap.add_argument("--gradient-steps", type=int, default=1, help="updates per simulation")
     ap.add_argument("--run-name", default="sac-baseline")
-    ap.add_argument("--name", default="sac_10Ghz_1D", help="name for saved model files")
+    ap.add_argument("--name", default="sac_v2", help="name for saved model files")
     args = ap.parse_args()
 
-    env = AntennaEnvironment_1D(simulator_bridge=Simulation_bridge_1D(),
+    env = AntennaEnvironment_1D(simulator_bridge=Simulation_bridge_1D_coax(),
                                 target_metric_name="f0", target_value=10e9)
-    zip_path = Path("checkpoints/"+{args.name}+".zip")
-    buffer_path = Path("checkpoints/"+{args.name}+".pkl")
+    zip_path = Path(f"checkpoints/{args.name}.zip")
+    buffer_path = Path(f"checkpoints/{args.name}.pkl")
     zip_path.parent.mkdir(exist_ok=True)
 
     if args.resume:
         # lr, gamma, etc. come from the checkpoint
         model = SAC.load(args.resume, env=env, device="cpu")
-        saved_buffer = Path(args.resume).with_name(Path(args.resume).stem + "_buffer")
+        saved_buffer = Path(args.resume).with_name(Path(args.resume).stem)
         model.load_replay_buffer(saved_buffer)
     else:
         model = SAC("MlpPolicy", env, learning_rate=args.lr, gamma=args.gamma,
@@ -116,7 +116,7 @@ def main():
             model.save_replay_buffer(buffer_path)
             mlflow.log_artifact(str(zip_path))
             mlflow.log_dict(callback.best, "best_design.json")
-            path = save_model_locally(model.policy, filename={args.name}+".pt",
+            path = save_model_locally(model.policy, filename=f"{args.name}.pt",
                                       optimizer=model.actor.optimizer)
             mlflow.log_artifact(str(path))
             print("Best design:", callback.best)

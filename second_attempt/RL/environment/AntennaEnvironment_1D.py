@@ -82,7 +82,7 @@ class AntennaEnvironment_1D(gym.Env):
     def _action_to_params(self, action):
         a = np.clip(action, -1.0, 1.0)
         p = self.param_low + (a + 1.0) / 2.0 * (self.param_high - self.param_low)
-        return {"length": float(p[0])}
+        return {"length": round(float(p[0]),3)}
 
     def _get_observation(self, sim_results):
         f0 = sim_results.get(self.target_metric, 0.0)
@@ -93,7 +93,7 @@ class AntennaEnvironment_1D(gym.Env):
         return np.array([(f0-12e9)/4e9, #relative value of f0
                          (f0-self.target_value)/self.target_value, # relative error of f0
                          s11, # the value of s11 it already is in between the 0 and the 1
-                         (length - 7.3)/11.08-7.3, # relative value of the length
+                         (length - 7.3)/(11.08-7.3), # relative value of the length
                         self.current_step / self.max_steps_per_episode], #relative value of the step in the episode
                           dtype=np.float32)
     
@@ -134,7 +134,7 @@ class AntennaEnvironment_1D(gym.Env):
         s11_term = (s11_mag ** 2) / (2.0 * (sigma_s ** 2))
 
         # Exponent is <= 0, so reward is always in (0, 1] and never overflows
-        reward = math.exp(-(f0_term + s11_term))
+        reward = math.exp(-(f0_term))
         print(reward)
         return reward
     def _calculate_reward_enhanced_sqrt(self, sim_results: dict) -> float:

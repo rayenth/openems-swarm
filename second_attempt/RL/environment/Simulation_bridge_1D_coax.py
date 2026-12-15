@@ -1,7 +1,7 @@
 import requests
 
 
-class Simulation_bridge_1D:
+class Simulation_bridge_1D_coax:
 
     def __init__(self):
         pass
@@ -28,10 +28,10 @@ class Simulation_bridge_1D:
                 "length": 11.06,
                 "width": 13.86,
                 "thickness": 1.588,
-                "epsilon_r": 3.38,
-                "loss_tangent": 0.0027,
+                "epsilon_r": 2.1902,
+                "loss_tangent": 0.0,
             },
-            "feed": {"offset_x": 3.12, "offset_y": 0.0, "impedance": 50.0, "a" : 0.65,"shell" : 0.3, "coax_L" : 6, "eps_coax" : 2.2  },
+            "feed": {"offset_x": 3.12, "offset_y": 0.0, "impedance": 50.0, "a" : 0.3,"shell" : 0.15, "coax_L" : 12, "eps_coax" : 2.1  },
             "frequency": {"start": 8e9, "stop": 12e9, "points": 1000},
             "solver": {
                 "cells_per_wavelength": 60,
