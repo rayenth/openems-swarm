@@ -26,6 +26,7 @@ class MLflowCallback(BaseCallback):
         self.episode = 0
         self.ep_reward = 0.0
         self.ep_length = 0
+        self.ep_width = 0
 
     def _on_step(self):
         info = self.locals["infos"][0]
@@ -75,7 +76,7 @@ def main():
     args = ap.parse_args()
 
     env = AntennaEnvironment_2D(simulator_bridge=Simulation_bridge_2D_coax(),
-                                target_metric_name="f0", target_value=10e9)
+                                target_metric_name="f0", target_value=2.25e9)
     zip_path = Path(f"checkpoints/{args.name}.zip")
     buffer_path = Path(f"checkpoints/{args.name}.pkl")
     zip_path.parent.mkdir(exist_ok=True)
@@ -132,4 +133,4 @@ if __name__ == "__main__":
 #python3 -m training.training_sac_final --resume checkpoints/sac_10Ghz_1D.zip --timesteps 10
 
 # new run from an origin model
-#python3 -m training.training_sac_final --resume checkpoints/sac_10Ghz_1D.zip --name sac_v2 --timesteps 1000
+# python3 -m training.training_sac_final_2D --resume checkpoints/sac_v0_coad_2D.zip --timesteps 100

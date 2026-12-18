@@ -5,7 +5,7 @@ url = "http://127.0.0.1:8000/simulate"
 # Every parameter is specified by the client (lengths in mm, frequencies in Hz).
 # Any field you omit falls back to the server-side default defined in schemas.py.
 payload = {
-     "patch": {"length": 9.57, "width": 11.86},
+     "patch": {"length": 7, "width": 11.86},
     "substrate": {
         "length": 11.06,
         "width": 13.86,

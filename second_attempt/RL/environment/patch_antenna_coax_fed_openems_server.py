@@ -154,11 +154,11 @@ async def _simulate(req: SimulationRequest, sim_path: str, db) -> SimulationResp
                         )
     
         # 3) the pin continues up through the substrate to the patch
-    pec.AddCylinder([x, y, 0.0], [x, y, h], radius=a, priority=6)
+    pec.AddCylinder([x, y, 0.0], [x, y, h], radius=a, priority=12)
         # 4) hole in the ground plane around the pin (must beat your ground plane's priority)
     fill.AddCylinder([x, y, -0.05], [x, y, 0.05], radius=b, priority=10 + 1)
     
-    #############CSX.Write2XML("../geometry/antenna2.xml")
+    CSX.Write2XML("../geometry/antenna_final.xml")
     # ---- Run --------------------------------------------------------------
     FDTD.Run(sim_path, verbose=sv.verbose, cleanup=True)
 
@@ -187,7 +187,7 @@ async def _simulate(req: SimulationRequest, sim_path: str, db) -> SimulationResp
 #this will ensure that there is only one unique document so no duplicates in the database
 
     inserted = await insert_one_unique(
-        db.antenna_simulations_10Ghz_1D_SAC,
+        db.antenna_simulations_2_25Ghz_2D_SAC,
         record.model_dump(mode="json"),
     )
     if not inserted:

@@ -7,7 +7,7 @@ class Simulation_bridge_2D_coax:
         pass
 
     def reset_to_default(self):
-        default_params = {"length": 9.06, "width" : 10}
+        default_params = {"length": 27.504, "width" : 33.313}
         return default_params
 
     def run(self, action_list):
@@ -23,26 +23,32 @@ class Simulation_bridge_2D_coax:
 
         payload = {
             "patch": {
-                "length": length,
+                "length": length,  # Ensure this is along the X-axis if offset_x = 4.05
                 "width": width,
             },
             "substrate": {
-                "length": 11.06,
-                "width": 13.86,
-                "thickness": 1.588,
-                "epsilon_r": 2.1902,
-                "loss_tangent": 0.0027,
+                "length": 41.19,
+                "width": 50.32,
+                "thickness": 1.6,
+                "epsilon_r": 4.4,
+                "loss_tangent": 0.0,  # Paper explicitly neglected tan(delta) in simulation
             },
-            "feed": {"offset_x": 11.66, "offset_y": 20.29, "impedance": 50.0, "a" : 0.65,"shell" : 0.3, "coax_L" : 6, "eps_coax" : 2.2  },
-            "frequency": {"start": 8e9, "stop": 12e9, "points": 1000},
+            "feed": {
+                    "offset_x": 4.05, "offset_y": 0.0, "impedance": 50.0,
+                    "a": 0.635,
+                    "shell": 0.25,      # your code treats this as shield wall thickness
+                    "coax_L": 30.0,     # the new code uses at least 30 anyway
+                    "eps_coax": 2.1,
+                },
+            "frequency": {"start": 1e9, "stop": 3e9, "points": 401},
             "solver": {
-                "cells_per_wavelength": 60,
-                "substrate_cells": 12,
-                "smoothing_ratio": 1.4,
+                "cells_per_wavelength": 40,
+                "substrate_cells": 8,
+                "smoothing_ratio": 1.3,
                 "air_padding": None,
                 "pml_cells": 8,
                 "max_timesteps": 30000,
-                "end_criteria": 1e-4,
+                "end_criteria": 1e-5,
                 "num_threads": None,
                 "verbose": 0,
             },

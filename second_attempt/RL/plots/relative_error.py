@@ -27,54 +27,41 @@ from bson import ObjectId
 
 MONGO_URI  = "mongodb://localhost:27017"
 DB_NAME    = "antenna_optimization_db"
-COLLECTION = "antenna_simulations_10Ghz_1D_SAC"
+COLLECTION = "antenna_simulations_2_25Ghz_2D_SAC"
 
 DOC_IDS = [
     #1st trial with data "6b1970d74fb86e6aea07ce83",
-    "6b1ed710818e755bd900d524"
-    
+    #"6b1ed710818e755bd900d524" # best result with the 10 Ghz
+    '6b245927328162e1d4219f3d'    
 ]
 COLORS = ["tab:blue", "tab:red", "tab:green", "tab:orange", "tab:purple", "tab:brown"]
 
 # ---------------------------- FILL THESE IN ---------------------------------
-TARGET_F0        = 10e9   # resonant frequency in Hz,   e.g. 10.0e9
-TARGET_MIN_S11   = -20.0  # minimum S11 in dB,          e.g. -20.0
-TARGET_BANDWIDTH = 650e6   # -10 dB bandwidth in Hz,     e.g. 500e6
+TARGET_F0        = 2.25e9   # resonant frequency in Hz,   e.g. 10.0e9
+TARGET_MIN_S11   = -23.0  # minimum S11 in dB,          e.g. -20.0
+TARGET_BANDWIDTH = 46e6   # -10 dB bandwidth in Hz,     e.g. 500e6
 
 # Request payload to compare against (same structure as the document's
 # `request`). Leave a value as None to skip that field.
 TARGET_REQUEST = {
-    "patch": {
-        "length": 9.06,
-         "width": 11.86
-        },
+    "patch": {"length": 31.43, "width": 40.57},
     "substrate": {
-        "length": 11.06,
-        "width": 13.86,
-        "thickness": 1.588,
-        "epsilon_r": 2.1904,
-        "loss_tangent": 0.0,   # not given in the paper
-        },
+        "length": 41.19, "width": 50.32, "thickness": 1.6,
+        "epsilon_r": 4.4, "loss_tangent": 0.0,
+    },
     "feed": {
-        "offset_x": 3.12,
-         "offset_y": 0.0,
-          "impedance": 50.0
-          },
-    "frequency": {
-        "start": 7e9,
-         "stop": 12e9,
-          "points": 1000
-          },
+        "offset_x": 4.05, "offset_y": 0.0, "impedance": 50.0,
+        "a": 0.635,
+        "shell": 0.25,      # your code treats this as shield wall thickness
+        "coax_L": 30.0,     # the new code uses at least 30 anyway
+        "eps_coax": 2.1,
+    },
+    "frequency": {"start": 2.0e9, "stop": 2.5e9, "points": 201},
     "solver": {
-        "cells_per_wavelength": 60,
-        "substrate_cells": 12,
-        "smoothing_ratio": 1.4,
-        "air_padding": None,      # None -> lambda/4 at centre frequency
-        "pml_cells": 8,           # 0 -> MUR boundary
-        "max_timesteps": 30000,
-        "end_criteria": 1e-4,
-        "num_threads": None,
-        "verbose": 0,
+        "cells_per_wavelength": 40, "substrate_cells": 8,
+        "smoothing_ratio": 1.3, "air_padding": None, "pml_cells": 8,
+        "max_timesteps": 3000, "end_criteria": 1e-5,
+        "num_threads": None, "verbose": 0,
     },
 }
 # -----------------------------------------------------------------------------

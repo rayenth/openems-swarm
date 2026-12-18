@@ -16,15 +16,15 @@ class AntennaEnvironment_2D(gym.Env):
         self.simulator = simulator_bridge
         self.target_metric = target_metric_name # e.g., 'f0'
         self.target_value = target_value         # e.g., 2.45 GHz
-        self.sigma_f: float = 15e7
+        self.sigma_f: float = 300e6
         self.sigma_s: float = 0.25
      
         
         # 1. DEFINE ACTION SPACE: What physical dimensions can the agent tweak?
         # Example: [patch_length, patch_width, substrate_height] in mm
         self.action_space = spaces.Box(low=-1.0, high=1.0, shape=(2,), dtype=np.float32)
-        self.param_low = np.array([7.3, 7.3], dtype=np.float32)
-        self.param_high = np.array([50.0, 50.0], dtype=np.float32)
+        self.param_low = np.array([10, 10], dtype=np.float32)
+        self.param_high = np.array([41.18, 50.31], dtype=np.float32)
         
         # 2. DEFINE OBSERVATION SPACE: What does the agent "see" after a simulation?
         # Example: [current_metric_value, error_delta, previous_action_diff]
@@ -36,7 +36,7 @@ class AntennaEnvironment_2D(gym.Env):
         )
         
         self.current_step = 0
-        self.max_steps_per_episode = 50
+        self.max_steps_per_episode = 10
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
@@ -82,7 +82,7 @@ class AntennaEnvironment_2D(gym.Env):
     def _action_to_params(self, action):
         a = np.clip(action, -1.0, 1.0)
         p = self.param_low + (a + 1.0) / 2.0 * (self.param_high - self.param_low)
-        return {"length": round(float(p[0], 3)), "width": round(float(p[0], 3)), "substrate_height": round(float(p[0], 3))}
+        return {"length": round(float(p[0]), 3), "width": round(float(p[1]), 3)}
 
     def _get_observation(self, sim_results):
         f0 = sim_results.get(self.target_metric, 0.0)
@@ -91,11 +91,11 @@ class AntennaEnvironment_2D(gym.Env):
         s11_db=sim_results.get("min_s11",0.0)
         s11 = 10.0 ** (s11_db / 20.0)
         rel_err = (f0 - self.target_value) / self.target_value
-        return np.array([(f0-12e9)/4e9, #relative value of f0
+        return np.array([(f0-3e9)/2e9, #relative value of f0
                          (f0-self.target_value)/self.target_value, # relative error of f0
                          s11, # the value of s11 it already is in between the 0 and the 1
-                         (length - 7.3)/11.08-7.3,# relative value of the length
-                         (width- 7.3)/12.7,# relative value of the width
+                         (length - 7.3)/55-7.3,# relative value of the length
+                         (width- 7.3)/17.7,# relative value of the width
                         self.current_step / self.max_steps_per_episode], #relative value of the step in the episode
                           dtype=np.float32)
     def _calculate_reward(self, sim_results):
@@ -114,9 +114,17 @@ class AntennaEnvironment_2D(gym.Env):
         return float(reward)
 
     
-    def _to_float(self, val) -> float:
+    def _to_float_old(self, val) -> float:
         arr = np.asarray(val)
         return float(arr.reshape(-1)[0]) if arr.size > 0 else 0.0
+    def _to_float(self, val):
+        if val is None:
+            return None
+        arr = np.asarray(val)
+        if arr.size == 0 or arr.reshape(-1)[0] is None:
+            return None
+        x = float(arr.reshape(-1)[0])
+        return x if math.isfinite(x) else None
 
 
     def _calculate_reward_enhanced(self, sim_results: dict) -> float:
@@ -135,7 +143,7 @@ class AntennaEnvironment_2D(gym.Env):
         s11_term = (s11_mag ** 2) / (2.0 * (sigma_s ** 2))
     
             # Exponent is <= 0, so reward is always in (0, 1] and never overflows
-        reward = math.exp(-(f0_term))
+        reward = 0.75*math.exp(-(f0_term))+0.25*math.exp(-(s11_term))
         print(reward)
         return reward
 
